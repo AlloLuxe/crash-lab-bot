@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Crash Lab - Bot</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #08111f;
+  color: white;
+}
+
+header {
+  padding: 20px;
+  background: #101e31;
+  text-align: center;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+main {
+  max-width: 500px;
+  margin: 35px auto;
+  padding: 20px;
+}
+
+.card {
+  background: #101e31;
+  border: 1px solid #263c59;
+  border-radius: 20px;
+  padding: 25px;
+  text-align: center;
+}
+
+.tag {
+  color: #8ca7c7;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.multiplier {
+  font-size: 75px;
+  font-weight: 900;
+  color: #41d69d;
+  margin: 30px 0 10px;
+}
+
+.status {
+  padding: 10px;
+  background: #203752;
+  border-radius: 20px;
+  display: inline-block;
+  font-size: 12px;
+}
+
+.info {
+  margin-top: 25px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.box {
+  background: #0b1727;
+  padding: 15px;
+  border-radius: 12px;
+  flex: 1;
+}
+
+.box small {
+  color: #8ca7c7;
+}
+
+.box strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 22px;
+}
+
+.history {
+  margin-top: 25px;
+  text-align: left;
+}
+
+.history-item {
+  padding: 10px;
+  background: #203752;
+  border-radius: 8px;
+  margin-top: 7px;
+}
+
+.disclaimer {
+  color: #ffd98a;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>CRASH LAB — BOT</header>
+
+<main>
+
+<div class="card">
+
+<div class="tag">MULTIPLICATEUR DE LA SIMULATION</div>
+
+<div class="multiplier" id="multiplier">
+--.--
+</div>
+
+<div class="status" id="status">
+Connexion...
+</div>
+
+<div class="info">
+
+<div class="box">
+<small>Manche</small>
+<strong id="round">--</strong>
+</div>
+
+<div class="box">
+<small>Connexion</small>
+<strong id="connection">...</strong>
+</div>
+
+</div>
+
+<div class="history">
+<h3>Historique des manches</h3>
+<div id="history"></div>
+</div>
+
+<div class="disclaimer">
+Démonstration informatique autonome.
+Les valeurs affichées sont générées par le serveur
+de simulation. Elles ne prédisent pas les résultats
+du véritable jeu 1xBet.
+</div>
+
+</div>
+</main>
+
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+
+<script>
+const SERVER_URL = "https://REMPLACE-PAR-TA-URL.onrender.com";
+
+const socket = io(SERVER_URL);
+
+const multiplier = document.getElementById("multiplier");
+const status = document.getElementById("status");
+const round = document.getElementById("round");
+const connection = document.getElementById("connection");
+const history = document.getElementById("history");
+
+socket.on("connect", () => {
+  connection.textContent = "Connecté";
+  socket.emit("request-state");
+});
+
+socket.on("disconnect", () => {
+  connection.textContent = "Hors ligne";
+  status.textContent = "Connexion interrompue";
+});
+
+socket.on("game-state", data => {
+
+  multiplier.textContent =
+    Number(data.target).toFixed(2) + "x";
+
+  round.textContent = data.round;
+
+  const labels = {
+    waiting: "PROCHAINE MANCHE",
+    flying: "MANCHE EN COURS",
+    crashed: "MANCHE TERMINÉE"
+  };
+
+  status.textContent = labels[data.phase];
+
+  history.innerHTML = "";
+
+  data.history.forEach(item => {
+
+    const div = document.createElement("div");
+
+    div.className = "history-item";
+
+    div.textContent =
+      "Manche " + item.round +
+      " — " + Number(item.multiplier).toFixed(2) + "x";
+
+    history.appendChild(div);
+
+  });
+
+});
+</script>
+
+</body>
+</html>
