@@ -1,0 +1,263 @@
+:root {
+  font-family: Inter, system-ui, Arial, sans-serif;
+  color: #edf4ff;
+  background: #07111f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(
+    ellipse at 50% -15%,
+    #193c61 0,
+    transparent 52%
+  ), #07111f;
+  min-height: 100vh;
+}
+
+header {
+  height: 76px;
+  border-bottom: 1px solid #20334a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(22px, calc((100% - 1000px) / 2));
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.brand b {
+  display: block;
+  letter-spacing: 1.4px;
+}
+
+.brand small {
+  display: block;
+  color: #8297b1;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #174d76;
+  color: #9ce5ff;
+  font-weight: 900;
+}
+
+.pill,
+.count {
+  border: 1px solid #45623f;
+  background: #172c25;
+  color: #a7f1bd;
+  border-radius: 30px;
+  padding: 7px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .7px;
+}
+
+main {
+  max-width: 900px;
+  margin: 28px auto;
+  padding: 0 18px;
+}
+
+nav {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+nav a {
+  color: #9eb4cc;
+  text-decoration: none;
+  padding: 9px 13px;
+  border-radius: 10px;
+  border: 1px solid #263d57;
+  font-size: 13px;
+}
+
+nav a.selected {
+  background: #183d60;
+  color: white;
+  border-color: #3d78a7;
+}
+
+.hero,
+.panel {
+  border: 1px solid #223b56;
+  background: linear-gradient(145deg, #10243a, #0c1a2b);
+  border-radius: 22px;
+  padding: 26px;
+  box-shadow: 0 20px 65px #0003;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #77bde8;
+  font-weight: 800;
+}
+
+h1 {
+  font-size: clamp(25px, 5vw, 36px);
+  margin: 10px 0 6px;
+}
+
+.hero > p,
+.section-head p {
+  color: #92a8c2;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.target-card {
+  margin: 24px auto 18px;
+  max-width: 520px;
+  text-align: center;
+  padding: 25px;
+  border-radius: 18px;
+  border: 1px solid #315a7d;
+  background: radial-gradient(
+    circle at 50% 0,
+    #1d4565,
+    #0a1a2b 70%
+  );
+}
+
+.target-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #92b7d6;
+  font-weight: 800;
+}
+
+.target {
+  font-size: clamp(58px, 13vw, 94px);
+  font-weight: 900;
+  letter-spacing: -4px;
+  color: #8bd6ff;
+  margin: 7px 0;
+  text-shadow: 0 0 30px #54baff40;
+}
+
+.phase {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 30px;
+  background: #203b55;
+  color: #c5e6ff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .8px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.metrics article {
+  padding: 15px;
+  border-radius: 13px;
+  background: #091727;
+  border: 1px solid #20374f;
+}
+
+.metrics small,
+.section-head p {
+  color: #8da4bf;
+}
+
+.metrics strong {
+  display: block;
+  margin-top: 7px;
+  font-size: 20px;
+}
+
+.panel {
+  margin-top: 16px;
+  padding: 22px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 0 0 5px;
+}
+
+.history {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.chip {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #122b40;
+  border: 1px solid #264967;
+  color: #b9e6ff;
+  font-size: 13px;
+}
+
+.chip b {
+  color: #7ee0b4;
+  margin-left: 7px;
+}
+
+.warning {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid #66512e;
+  background: #2a2419;
+  color: #f3dca9;
+  border-radius: 13px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  color: #617994;
+  font-size: 11px;
+  padding: 25px;
+}
+
+@media (max-width: 560px) {
+  header {
+    padding: 0 16px;
+  }
+
+  .hero {
+    padding: 20px;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .metrics article:last-child {
+    grid-column: span 2;
+  }
+}
